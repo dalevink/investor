@@ -10,6 +10,7 @@
 - 2026-12-12 17:55 - Portfolio page (and its playground) removed, not needed; home now says "Financial reporting, created by Vink Investments Ltd"
 - 2026-12-13 10:58 - Logo options playground ([`logo-options`](../../../src-playground/pages/logo-options.tsx)), 8 SVGs in `src-playground/logos/`; Burst (7) chosen for now
 - 2026-12-13 11:19 - Home is a full-width demo-scene hero ([`HeroBanner`](../../../src-app/go/view/HeroBanner.tsx), canvas particle wave) with Burst logo + nav; night logo (`mode="night"`), favicon follows dark mode; playground link removed
+- 2026-12-13 11:25 - Tests: Vitest, `pnpm test`; bcmath suite runs (1413 cases pass)
 
 ## Files
 
@@ -27,4 +28,4 @@
 ## Todos
 
 - [x] Choose a way to make pages: server-side Hono JSX + Tailwind
-- [ ] Pick a test runner and get the bcmath tests running
+- [x] Pick a test runner and get the bcmath tests running

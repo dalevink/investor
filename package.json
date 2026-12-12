@@ -9,7 +9,8 @@
     "dev:css-playground": "tailwindcss -i src-playground/playground.css -o built-dev/playground.css --watch=always",
     "build": "tailwindcss -i frontend/source/app.css -o built/app.css --minify",
     "start": "APP_ENV=production tsx src-app/start.ts",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -20,6 +21,7 @@
     "@types/node": "^26.6.12",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

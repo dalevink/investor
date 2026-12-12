@@ -29,7 +29,7 @@ src-shared/bcmath/
 
 ## Tests
 
-`bcmath.test.ts` was ported from the app and still uses `@jest/globals`. There is no test runner in this repo yet (see the todo in [`master memory`](../../app-dev/docs/memory/master.md)).
+Run with `pnpm test` (Vitest, Jest-compatible API). `bcmath.test.ts` runs every case in `bcmath.test.json`.
 
 The PHP parity tooling from the app (TS vs PHP compare, 1M random-case runs and their reference results) was not ported. All JSON cases were produced by PHP, so they remain the reference.
 

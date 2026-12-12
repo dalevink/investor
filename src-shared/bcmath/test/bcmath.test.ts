@@ -1,4 +1,5 @@
-import { describe, expect, test } from "@jest/globals";
+// trail: 2026-12-13 - Vitest (Jest-compatible API) instead of @jest/globals
+import { describe, expect, test } from "vitest";
 import {
   bcadd,
   bcsub,
@@ -9,8 +10,8 @@ import {
   bcparse,
   RoundingMode,
 } from "../src/bcmath";
-
-const testData = require("./bcmath.test.json");
+// trail: 2026-12-13 - ESM: import the JSON cases instead of require
+import testData from "./bcmath.test.json" with { type: "json" };
 
 type RoundRow = { num: string; precision: number; expected: string };
 

@@ -77,3 +77,4 @@ Back end and front end are both TypeScript. Pages are rendered on the server wit
 - `pnpm dev` — server on http://localhost:3000 (tsx watch) plus Tailwind watch
 - `pnpm build` then `pnpm start` — production; `pnpm dev` is development ([`environments`](./app-dev/docs/environments.md))
 - `pnpm typecheck`
+- `pnpm test` — Vitest, runs `*.test.ts`
