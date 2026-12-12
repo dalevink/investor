@@ -1,0 +1,11 @@
+# Documentation Index
+
+Docs live at the root of `app-dev/docs`. Use subdirectories only when a grouping feels natural and helps navigation.
+
+## Memory
+
+- [`memory index`](./memory/_memory-index.md) - one file per feature branch, plus `master` and `ride-along`
+
+## Root Docs
+
+- [`bcmath README`](../../src-shared/bcmath/README.md) - decimal maths library shared by back end and front end
