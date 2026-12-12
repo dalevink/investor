@@ -2,13 +2,17 @@
 
 - 2026-12-12 13:43 - Project started over (first scaffold dropped). Copied bcmath from the app into [`bcmath`](../../../src-shared/bcmath/src/bcmath.ts), unchanged; its tests are still Jest, no runner here yet
 - 2026-12-12 13:45 - Memory concept brought over from the app: [`AGENTS.md`](../../../AGENTS.md), this file, [`ride-along`](./ride-along.md), [`docs index`](../_docs.md)
+- 2026-12-12 16:27 - Server-side pages: Hono JSX + Tailwind v4 CLI, [`pages`](../../../src-app/go/controller/pages.tsx) with Home and Portfolio (sample holdings, values via bcmath, truncated to 2 places). Tailwind watch needs `--watch=always` (plain `--watch` quits when stdin closes, e.g. run in background)
 
 ## Files
 
 - [`AGENTS.md`](../../../AGENTS.md)
 - [`bcmath`](../../../src-shared/bcmath/src/bcmath.ts)
+- [`pages`](../../../src-app/go/controller/pages.tsx)
+- [`Layout`](../../../src-app/go/view/Layout.tsx)
+- [`start`](../../../src-app/start.ts)
 
 ## Todos
 
-- [ ] Choose back end and front end stack, then fill in Layout in AGENTS.md
+- [x] Choose a way to make pages: server-side Hono JSX + Tailwind
 - [ ] Pick a test runner and get the bcmath tests running
