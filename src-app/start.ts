@@ -11,8 +11,8 @@ const app = new Hono();
 app.use('/built/*', serveStatic({ root: './built-dev', rewriteRequestPath: (p) => p.replace(/^\/built/, '') }));
 app.route('/', pages);
 
-// trail: 2026-12-12 - playgrounds live in src-playground/; loaded only outside production so they add nothing to the app
-if (process.env.NODE_ENV !== 'production') {
+// trail: 2026-12-12 - playgrounds live in src-playground/; loaded only with PLAYGROUND=1 (set by pnpm dev) so they add nothing to the app
+if (process.env.PLAYGROUND === '1') {
   const { playground } = await import('../src-playground/routes.tsx');
   app.route('/playground', playground);
 }

@@ -23,7 +23,8 @@ export default definePlayground({
   description: 'The real PortfolioPage view with normal, long and empty data.',
   render: (c) => {
     const pick = (c.req.query('case') ?? 'normal') as Case;
-    const holdings = cases[pick] ?? cases.normal;
+    // trail: 2026-12-12 - own-key lookup; ?case=toString gave 500
+    const holdings = Object.hasOwn(cases, pick) ? cases[pick] : cases.normal;
     const rows = holdings.map((h) => ({ ...h, value: bcmul(h.units, h.price, 2) }));
     const total = rows.reduce((sum, r) => bcadd(sum, r.value, 2), '0');
     return (

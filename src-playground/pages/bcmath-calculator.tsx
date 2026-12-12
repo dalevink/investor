@@ -21,8 +21,10 @@ export default definePlayground({
     const a = c.req.query('a') ?? '0.1';
     const b = c.req.query('b') ?? '0.2';
     const op = (c.req.query('op') ?? 'add') as Op;
-    const scale = Number(c.req.query('scale') ?? '2');
-    const chosen = ops[op] ?? ops.add;
+    // trail: 2026-12-12 - own-key lookup (?op=constructor gave 500) and a valid scale (scale=abc gave a BigInt error)
+    const chosen = Object.hasOwn(ops, op) ? ops[op] : ops.add;
+    const rawScale = Number(c.req.query('scale') ?? '2');
+    const scale = Number.isInteger(rawScale) && rawScale >= 0 ? rawScale : 2;
 
     let bcResult: string;
     let error = '';
@@ -33,7 +35,8 @@ export default definePlayground({
       error = (e as Error).message;
     }
     const jsResult = String(chosen.js(Number(a), Number(b), scale));
-    const differs = !error && bcResult !== '' && bccomp(bcResult, String(Number(jsResult) || 0), 20) !== 0;
+    // trail: 2026-12-12 - JS can give 1e-7, Infinity or NaN, which bccomp rejects; count those as different
+    const differs = !error && bcResult !== '' && (!/^-?\d+(\.\d+)?$/.test(jsResult) || bccomp(bcResult, jsResult, 20) !== 0);
 
     const field = 'w-full rounded-md border border-slate-300 bg-white px-3 py-2 tabular-nums';
     return (

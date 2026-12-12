@@ -64,7 +64,7 @@ Back end and front end are both TypeScript. Pages are rendered on the server wit
   - **`start.ts`** - entry point, serves pages and `/built/*` from `built-dev/`
 - **`src-shared/`** — code used by both back end and front end
   - **`bcmath/`** - string-in, string-out decimal maths mirroring PHP bcmath. Use for all money and quantity maths, never JS numbers
-- **`src-playground/`** — dev-only scratch pages at `/playground`, own CSS, never loaded in production ([`playground`](./app-dev/docs/playground.md))
+- **`src-playground/`** — dev-only scratch pages at `/playground`, own CSS, only loaded when `PLAYGROUND=1` (set by `pnpm dev`) ([`playground`](./app-dev/docs/playground.md))
 - **`frontend/source/app.css`** — Tailwind entry; scans `src-app/` for classes
 - **`built-dev/`** — build output (`app.css`); gitignored
 - **`dev-temp/`** — throwaway dev data and screenshots; gitignored

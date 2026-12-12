@@ -34,7 +34,10 @@ export default definePlayground({
 
     const values = rows.map((r) => bcmul(r.units, r.price, 2));
     const invested = values.reduce((sum, v) => bcadd(sum, v, 2), '0');
-    const total = bcadd(invested, /^\d+(\.\d+)?$/.test(cash) ? cash : '0', 2);
+    // trail: 2026-12-12 - keep the cash actually used, so the footer and warning match the total
+    const cashOk = /^\d+(\.\d+)?$/.test(cash);
+    const cashUsed = cashOk ? cash : '0';
+    const total = bcadd(invested, cashUsed, 2);
     const targetSum = rows.reduce((sum, r) => bcadd(sum, r.target, 4), '0');
 
     const plan = rows.map((r, i) => {
@@ -63,6 +66,7 @@ export default definePlayground({
             </label>
             <button class="rounded-md bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-700">Rebalance</button>
           </div>
+          {!cashOk && <p class="text-sm text-red-600">Cash ignored: {cash} (use a positive number)</p>}
           {bad.length > 0 && <p class="text-sm text-red-600">Skipped: {bad.join(' · ')}</p>}
           {bccomp(targetSum, '100', 4) !== 0 && (
             <p class="text-sm text-amber-700">Targets add up to {targetSum}%, not 100%.</p>
@@ -104,7 +108,7 @@ export default definePlayground({
             <tr>
               <td class="px-3 py-2">Invested</td>
               <td class={td}>{invested}</td>
-              <td class="px-3 py-2" colspan={3}>+ cash {cash} = {total}</td>
+              <td class="px-3 py-2" colspan={3}>+ cash {cashUsed} = {total}</td>
               <td colspan={2}></td>
             </tr>
           </tfoot>
