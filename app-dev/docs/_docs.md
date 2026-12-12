@@ -9,3 +9,4 @@ Docs live at the root of `app-dev/docs`. Use subdirectories only when a grouping
 ## Root Docs
 
 - [`bcmath README`](../../src-shared/bcmath/README.md) - decimal maths library shared by back end and front end
+- [`playground`](./playground.md) - scratch pages at /playground, dev only, with quick open

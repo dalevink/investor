@@ -14,5 +14,5 @@
     "jsxImportSource": "hono/jsx",
     "types": ["node"]
   },
-  "include": ["src-app", "src-shared/**/src"]
+  "include": ["src-app", "src-playground", "src-shared/**/src"]
 }

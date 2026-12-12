@@ -1,0 +1,5 @@
+/* Playground-only stylesheet. Scans src-app too so playgrounds can reuse app views,
+   but its classes never end up in the main app.css. */
+@import "tailwindcss" source(none);
+@source "../src-app";
+@source "../src-playground";

@@ -6,8 +6,10 @@
     "dev": "pnpm run --parallel \"/^dev:/\"",
     "dev:server": "tsx watch src-app/start.ts",
     "dev:css": "tailwindcss -i frontend/source/app.css -o built-dev/app.css --watch=always",
+    "dev:css-playground": "tailwindcss -i src-playground/playground.css -o built-dev/playground.css --watch=always",
     "build:css": "tailwindcss -i frontend/source/app.css -o built-dev/app.css --minify",
-    "start": "pnpm build:css && tsx src-app/start.ts",
+    "build:css-playground": "tailwindcss -i src-playground/playground.css -o built-dev/playground.css --minify",
+    "start": "pnpm build:css && pnpm build:css-playground && tsx src-app/start.ts",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

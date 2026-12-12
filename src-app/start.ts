@@ -11,5 +11,11 @@ const app = new Hono();
 app.use('/built/*', serveStatic({ root: './built-dev', rewriteRequestPath: (p) => p.replace(/^\/built/, '') }));
 app.route('/', pages);
 
+// trail: 2026-12-12 - playgrounds live in src-playground/; loaded only outside production so they add nothing to the app
+if (process.env.NODE_ENV !== 'production') {
+  const { playground } = await import('../src-playground/routes.tsx');
+  app.route('/playground', playground);
+}
+
 const port = Number(process.env.PORT ?? 3000);
 serve({ fetch: app.fetch, port }, () => console.log(`investor on http://localhost:${port}`));
