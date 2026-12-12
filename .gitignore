@@ -1,6 +1,7 @@
 node_modules/
 dist/
 built-dev/
+built/
 .DS_Store
 .idea/
 *.log

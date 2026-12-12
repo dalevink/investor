@@ -2,7 +2,7 @@
 
 Scratch pages to try things with real code: [`/playground`](http://localhost:3000/playground) in dev.
 
-Everything lives in [`src-playground/`](../../src-playground/). [`start.ts`](../../src-app/start.ts) imports it only when `PLAYGROUND=1`, which `pnpm dev` sets and `pnpm start` does not, so its routes and code never load in the real app. It has its own stylesheet, [`playground.css`](../../src-playground/playground.css) → `built-dev/playground.css`, and `app.css` no longer scans it, so playground classes don't grow `app.css`.
+Everything lives in [`src-playground/`](../../src-playground/). [`start.ts`](../../src-app/start.ts) imports it only in development (`APP_ENV=development`, set by `pnpm dev`, see [`environments`](./environments.md)), so its routes and code never load in the real app. It has its own stylesheet, [`playground.css`](../../src-playground/playground.css) → `built-dev/playground.css`, and `app.css` no longer scans it, so playground classes don't grow `app.css`.
 
 ## Add a playground
 

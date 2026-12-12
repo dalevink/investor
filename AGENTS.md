@@ -61,12 +61,12 @@ Back end and front end are both TypeScript. Pages are rendered on the server wit
 - **`src-app/`** — server
   - **`go/controller/`** - Hono routes; each returns a view wrapped in `Layout`
   - **`go/view/`** - JSX pages and `Layout.tsx` (Tailwind classes)
-  - **`start.ts`** - entry point, serves pages and `/built/*` from `built-dev/`
+  - **`start.ts`** - entry point, serves pages and `/built/*` from `built-dev/` (dev) or `built/` (prod)
 - **`src-shared/`** — code used by both back end and front end
   - **`bcmath/`** - string-in, string-out decimal maths mirroring PHP bcmath. Use for all money and quantity maths, never JS numbers
-- **`src-playground/`** — dev-only scratch pages at `/playground`, own CSS, only loaded when `PLAYGROUND=1` (set by `pnpm dev`) ([`playground`](./app-dev/docs/playground.md))
+- **`src-playground/`** — dev-only scratch pages at `/playground`, own CSS, only loaded in dev ([`playground`](./app-dev/docs/playground.md))
 - **`frontend/source/app.css`** — Tailwind entry; scans `src-app/` for classes
-- **`built-dev/`** — build output (`app.css`); gitignored
+- **`built-dev/`**, **`built/`** — dev / prod build output (`app.css`); gitignored
 - **`dev-temp/`** — throwaway dev data and screenshots; gitignored
 - **`app-dev/`**
   - **`docs/`** - docs and memory
@@ -75,5 +75,5 @@ Back end and front end are both TypeScript. Pages are rendered on the server wit
 ## Commands
 
 - `pnpm dev` — server on http://localhost:3000 (tsx watch) plus Tailwind watch
-- `pnpm start` — build CSS once, then run the server
+- `pnpm build` then `pnpm start` — production; `pnpm dev` is development ([`environments`](./app-dev/docs/environments.md))
 - `pnpm typecheck`

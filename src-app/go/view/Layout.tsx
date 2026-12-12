@@ -1,11 +1,13 @@
 import type { Child } from 'hono/jsx';
+import { appEnv, isDev } from '../../appEnv.ts';
 
 // trail: 2026-12-12 - Portfolio link removed with the page
 const nav = [{ href: '/', label: 'Home' }];
 
 export function Layout({ title, path, children }: { title: string; path: string; children: Child }) {
   return (
-    <html lang="en">
+    // trail: 2026-12-12 - front end reads the mode from data-app-env (parseAppEnv in src-shared/env)
+    <html lang="en" data-app-env={appEnv}>
       <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,6 +23,12 @@ export function Layout({ title, path, children }: { title: string; path: string;
                 {n.label}
               </a>
             ))}
+            {/* trail: 2026-12-12 - dev only: quick way to the playground, doubles as a "you're in dev" marker */}
+            {isDev && (
+              <a href="/playground" class="ml-auto text-violet-600 hover:text-violet-800">
+                Playground
+              </a>
+            )}
           </nav>
         </header>
         <main class="mx-auto max-w-3xl px-6 py-10">{children}</main>
