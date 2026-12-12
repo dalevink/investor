@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120">
+  <g id="r8-wordmark" transform="translate(29 0)">
+    <!-- chart: two short bars rising into the I (accent) -->
+    <g id="r8-chart" fill="#D9622B">
+      <rect x="30" y="74" width="9" height="14"/>
+      <rect x="44" y="62" width="9" height="26"/>
+      <rect x="58" y="34" width="13" height="54"/>
+    </g>
+    <g id="r8-letters" fill="#17140F">
+      <!-- N -->
+      <rect x="79" y="40" width="13" height="48"/>
+      <rect x="106" y="40" width="13" height="48"/>
+      <polygon points="79,40 92,40 119,88 106,88"/>
+      <!-- V -->
+      <polygon points="127,40 141,40 148,64 155,40 169,40 155,88 141,88"/>
+      <!-- E -->
+      <rect x="177" y="40" width="13" height="48"/>
+      <rect x="177" y="40" width="32" height="13"/>
+      <rect x="177" y="57.5" width="29" height="13"/>
+      <rect x="177" y="75" width="32" height="13"/>
+      <!-- T -->
+      <rect x="261" y="40" width="34" height="13"/>
+      <rect x="271.5" y="40" width="13" height="48"/>
+      <!-- R stem + leg -->
+      <rect x="355" y="40" width="13" height="48"/>
+      <polygon points="369,67 383,67 392,88 378,88"/>
+    </g>
+    <g id="r8-strokes" fill="none" stroke="#17140F" stroke-width="13" stroke-linecap="butt">
+      <!-- S -->
+      <path d="M249 46.5H232.25A8.75 8.75 0 0 0 232.25 64H237.75A8.75 8.75 0 0 1 237.75 81.5H221"/>
+      <!-- O -->
+      <ellipse cx="325" cy="64" rx="15.5" ry="17.5"/>
+      <!-- R bowl -->
+      <path d="M361.5 46.5H374A10.25 10.25 0 0 1 374 67H361.5"/>
+    </g>
+  </g>
+</svg>

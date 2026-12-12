@@ -8,6 +8,7 @@
 - 2026-12-12 17:30 - Review of [`playground`](../playground.md): gate is now `PLAYGROUND=1` (pnpm start served it), pages no longer 500 on odd query values
 - 2026-12-12 17:45 - Dev and prod: [`environments`](../environments.md), one `APP_ENV` (unset = production), `pnpm build` minifies to `built/`, playground gate is now dev mode
 - 2026-12-12 17:55 - Portfolio page (and its playground) removed, not needed; home now says "Financial reporting, created by Vink Investments Ltd"
+- 2026-12-13 10:58 - Logo options playground ([`logo-options`](../../../src-playground/pages/logo-options.tsx)), 8 SVGs in `src-playground/logos/`; Burst (7) chosen for now
 
 ## Files
 

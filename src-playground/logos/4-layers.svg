@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-label="Investor">
+  <rect x="20" y="44" width="56" height="56" rx="14" fill="#FF5A3C"/>
+  <rect x="44" y="20" width="56" height="56" rx="14" fill="#FF5A3C"/>
+  <path d="M44 44H62A14 14 0 0 1 76 58V76H58A14 14 0 0 1 44 62Z" fill="#7A1F12"/>
+  <text x="124" y="80" font-family="Inter, 'SF Pro Display', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.4" fill="#7A1F12">Investor</text>
+</svg>

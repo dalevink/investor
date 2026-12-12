@@ -1,0 +1,9 @@
+{
+  "title": "Rise",
+  "concept": "A heavy geometric INVESTOR whose leading I becomes the tallest of three ascending burnt-orange bars, so the name starts by climbing. Narrower, much shorter lead bars read as a chart rather than extra letters.",
+  "palette": [
+    { "role": "Primary", "name": "Ink", "hex": "#17140F" },
+    { "role": "Supporting", "name": "Burnt Orange", "hex": "#D9622B" },
+    { "role": "Tint", "name": "Warm Cream", "hex": "#FBF4E8" }
+  ]
+}

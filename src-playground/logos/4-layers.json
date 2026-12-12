@@ -1,0 +1,9 @@
+{
+  "title": "Layers",
+  "concept": "Two rounded tiles stepping up and to the right, overlapping in a deeper leaf-shaped core: separate assets layered into one portfolio that climbs. Reduces cleanly to a 16px mark.",
+  "palette": [
+    {"role": "Primary", "name": "Ember", "hex": "#FF5A3C"},
+    {"role": "Supporting", "name": "Kiln", "hex": "#7A1F12"},
+    {"role": "Tint", "name": "Peach", "hex": "#FFF1EA"}
+  ]
+}

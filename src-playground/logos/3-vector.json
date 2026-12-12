@@ -1,0 +1,9 @@
+{
+  "title": "Vector",
+  "concept": "A single rounded stroke draws a lowercase \"i\" whose stem bends into an up-and-to-the-right vector, with the dot floating above. It's a friendly, precise mark for growth with direction that works on its own as an app icon.",
+  "palette": [
+    { "role": "Primary", "name": "Ultraviolet", "hex": "#6C3BFF" },
+    { "role": "Supporting", "name": "Midnight Plum", "hex": "#1E1033" },
+    { "role": "Tint", "name": "Lavender Mist", "hex": "#F1EDFF" }
+  ]
+}

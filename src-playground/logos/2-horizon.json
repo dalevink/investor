@@ -1,0 +1,9 @@
+{
+  "title": "Horizon",
+  "concept": "A low, wide, extended wordmark with squared-off rounded corners and generous tracking for an aerospace feel. The E is an open bracket whose crossbar floats free as a single signal-cyan dash, a quiet mark of forward motion.",
+  "palette": [
+    { "role": "Primary", "name": "Graphite", "hex": "#15181D" },
+    { "role": "Supporting", "name": "Signal Cyan", "hex": "#12C8E6" },
+    { "role": "Tint", "name": "Cool Mist", "hex": "#EEF1F4" }
+  ]
+}

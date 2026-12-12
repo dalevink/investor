@@ -1,0 +1,9 @@
+{
+  "title": "Split",
+  "concept": "A lowercase custom geometric wordmark built from one uniform 10-unit stroke of circles and straight stems, flat-cut terminals throughout. The only flourish is the i's tittle, a raised ink diamond that splits from the electric-blue letters like a sharp data point.",
+  "palette": [
+    { "role": "Primary", "name": "Volt Blue", "hex": "#2D5BFF" },
+    { "role": "Supporting", "name": "Deep Ink", "hex": "#0B1533" },
+    { "role": "Tint", "name": "Ice", "hex": "#EAF0FF" }
+  ]
+}

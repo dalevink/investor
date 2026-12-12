@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-labelledby="r3-title">
+  <title id="r3-title">Investor</title>
+  <g id="r3-mark">
+    <circle cx="42" cy="33" r="8" fill="#6C3BFF"/>
+    <path d="M42 55 V84 Q42 99 52 89 L90 51" fill="none" stroke="#6C3BFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="120" y="75" fill="#1E1033" font-family="Inter, 'SF Pro Display', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.5">investor</text>
+</svg>

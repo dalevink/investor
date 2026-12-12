@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120">
+  <g id="r2-word" fill="#15181D">
+    <!-- I -->
+    <rect x="36" y="46" width="6" height="28"/>
+    <!-- N -->
+    <rect x="56" y="46" width="6" height="28"/>
+    <rect x="94" y="46" width="6" height="28"/>
+    <polygon points="56,46 65.5,46 100,74 90.5,74"/>
+    <!-- V -->
+    <polygon points="114,46 121.5,46 137,67.7 152.5,46 160,46 140,74 134,74"/>
+    <!-- E (open bracket; crossbar is the accent dash) -->
+    <path d="M182,46 H214 V52 H182 Q180,52 180,54 V66 Q180,68 182,68 H214 V74 H182 Q174,74 174,66 V54 Q174,46 182,46 Z"/>
+    <!-- S -->
+    <path d="M272,46 V52 H236 Q234,52 234,54 V55 Q234,57 236,57 H264 Q272,57 272,65 V66 Q272,74 264,74 H228 V68 H264 Q266,68 266,66 V65 Q266,63 264,63 H236 Q228,63 228,55 V54 Q228,46 236,46 Z"/>
+    <!-- T -->
+    <rect x="286" y="46" width="40" height="6"/>
+    <rect x="303" y="46" width="6" height="28"/>
+    <!-- O -->
+    <path fill-rule="evenodd" d="M348,46 H378 Q386,46 386,54 V66 Q386,74 378,74 H348 Q340,74 340,66 V54 Q340,46 348,46 Z M348,52 Q346,52 346,54 V66 Q346,68 348,68 H378 Q380,68 380,66 V54 Q380,52 378,52 Z"/>
+    <!-- R -->
+    <path fill-rule="evenodd" d="M400,74 V46 H436 Q444,46 444,54 V55 Q444,63 436,63 H406 V74 Z M408,52 Q406,52 406,54 V55 Q406,57 408,57 H436 Q438,57 438,55 V54 Q438,52 436,52 Z"/>
+    <polygon points="425,62 433.5,62 444,74 435.5,74"/>
+  </g>
+  <!-- Signature: detached crossbar of the E in signal cyan -->
+  <rect id="r2-dash" x="186" y="57" width="28" height="6" fill="#12C8E6"/>
+</svg>

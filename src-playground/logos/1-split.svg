@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" role="img" aria-label="investor">
+  <g id="r1-wordmark" transform="translate(37 5)">
+    <g id="r1-letters" fill="none" stroke="#2D5BFF" stroke-width="10" stroke-linecap="butt" stroke-linejoin="miter">
+      <!-- i stem -->
+      <path d="M45 46 V86"/>
+      <!-- n -->
+      <path d="M69 46 V86 M69 66 A15 15 0 0 1 99 66 V86"/>
+      <!-- e -->
+      <path d="M169 66 H199 M199 66 A15 15 0 1 0 195.49 75.64"/>
+      <!-- s -->
+      <path d="M243 51 H228.5 A7.5 7.5 0 0 0 228.5 66 H233.5 A7.5 7.5 0 0 1 233.5 81 H219"/>
+      <!-- t -->
+      <path d="M263 32 V71 A10 10 0 0 0 273 81 H280 M254 51 H280"/>
+      <!-- o -->
+      <circle cx="310" cy="66" r="15"/>
+      <!-- r -->
+      <path d="M347 46 V86 M347 66 A15 15 0 0 1 362 51 H366"/>
+    </g>
+    <!-- v: filled so the apex stays sharp and on the baseline -->
+    <polygon id="r1-v" fill="#2D5BFF" points="114,46 125.18,46 134,63.64 142.82,46 154,46 134,86"/>
+    <!-- the one sharp detail: raised diamond tittle in ink -->
+    <rect id="r1-dot" fill="#0B1533" x="40" y="26" width="10" height="10" transform="rotate(45 45 31)"/>
+  </g>
+</svg>

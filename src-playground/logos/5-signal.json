@@ -1,0 +1,9 @@
+{
+  "title": "Signal",
+  "concept": "A monoline geometric wordmark where the v breaks the line as a rising tick, the shape of a chart turning up, and the i is dotted with a single mint signal light. Quiet, precise, and only one moving part.",
+  "palette": [
+    {"role": "Primary", "name": "Deep Ink", "hex": "#0B1A17"},
+    {"role": "Supporting", "name": "Signal Mint", "hex": "#14D9A4"},
+    {"role": "Tint", "name": "Mint Haze", "hex": "#EAFBF4"}
+  ]
+}

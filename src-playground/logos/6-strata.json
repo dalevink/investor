@@ -1,0 +1,9 @@
+{
+  "title": "Strata",
+  "concept": "A capital I built from three separate rounded bands, slanted and stepping up to the right, washed in one sky-to-blue-to-violet gradient: layers of a portfolio stacking into growth. Paired with a bold geometric wordmark in Deep Navy (#0F1633).",
+  "palette": [
+    { "role": "Primary", "name": "Strata Blue", "hex": "#3B5BF6" },
+    { "role": "Supporting", "name": "Violet", "hex": "#7C4DFF" },
+    { "role": "Tint", "name": "Ice Lavender", "hex": "#EEF0FF" }
+  ]
+}

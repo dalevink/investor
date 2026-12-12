@@ -1,0 +1,9 @@
+{
+  "title": "Burst",
+  "concept": "Three chunky square-ended bars fan out from one ink pivot block: an upright 'I' stem, a 45-degree rise and a flat baseline, so growth radiates out and upward from a solid foundation. Bold royal blue with a heavy ink wordmark keeps it confident and legible down to 16px.",
+  "palette": [
+    { "role": "Primary", "name": "Royal Burst Blue", "hex": "#1F3FE0" },
+    { "role": "Supporting", "name": "Ledger Ink", "hex": "#0B1020" },
+    { "role": "Tint", "name": "Morning Mist", "hex": "#EEF2F9" }
+  ]
+}
