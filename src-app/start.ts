@@ -1,6 +1,6 @@
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { Hono } from 'hono';
 import { appEnv, builtDir, isDev } from './appEnv.ts';
 import { pages } from './go/controller/pages.tsx';
@@ -15,6 +15,9 @@ if (isDev) {
 
 const app = new Hono();
 app.use('/built/*', serveStatic({ root: builtDir, rewriteRequestPath: (p) => p.replace(/^\/built/, '') }));
+// trail: 2026-12-13 - favicon: the Burst icon mark (logo without the wordmark)
+const favicon = readFileSync(new URL('./favicon.svg', import.meta.url));
+app.get('/favicon.svg', (c) => c.body(favicon, 200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' }));
 app.route('/', pages);
 
 // trail: 2026-12-12 - playgrounds live in src-playground/; loaded only in dev (APP_ENV=development) so they add nothing to the app
