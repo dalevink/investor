@@ -6,6 +6,7 @@
 - 2026-12-12 16:50 - Review of first two commits: bcmath README rewritten for this repo, bcdiv/bccomp now reject negative scale like the rest
 - 2026-12-12 17:00 - Playground: src-playground/ pages at /playground (dev only, own CSS), quick open list like app's
 - 2026-12-12 17:30 - Review of [`playground`](../playground.md): gate is now `PLAYGROUND=1` (pnpm start served it), pages no longer 500 on odd query values
+- 2026-12-12 17:55 - Portfolio page (and its playground) removed, not needed; home now says "Financial reporting, created by Vink Investments Ltd"
 
 ## Files
 

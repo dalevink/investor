@@ -1,9 +1,7 @@
 import type { Child } from 'hono/jsx';
 
-const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/portfolio', label: 'Portfolio' },
-];
+// trail: 2026-12-12 - Portfolio link removed with the page
+const nav = [{ href: '/', label: 'Home' }];
 
 export function Layout({ title, path, children }: { title: string; path: string; children: Child }) {
   return (

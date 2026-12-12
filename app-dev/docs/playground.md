@@ -18,7 +18,7 @@ export default definePlayground({
 });
 ```
 
-Pages are server-rendered like the app. For inputs use a `method="get"` form and read `c.req.query(...)`, see [`rebalance`](../../src-playground/pages/rebalance.tsx). To check an app view with odd data, render it directly, see [`portfolio-table`](../../src-playground/pages/portfolio-table.tsx).
+Pages are server-rendered like the app. For inputs use a `method="get"` form and read `c.req.query(...)`, see [`rebalance`](../../src-playground/pages/rebalance.tsx). To check an app view with odd data, import the view and render it directly with test data.
 
 `tsx watch` restarts on edits to files it has loaded; restart `pnpm dev` after adding a new file.
 
