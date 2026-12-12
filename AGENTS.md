@@ -51,7 +51,7 @@ When asked `see inline`:
 
 Index can be found in [`app-dev/docs/_docs.md`](./app-dev/docs/_docs.md)
 
-Format links in md: [`short descriptive label`](relative/path) so source view shows name and path; not `src-shared/bcmath/`;
+Format links in md: [`short descriptive label`](relative/path) so source view shows name and path; not `src-shared/bcmath/`.
 
 
 ## Layout (the big things)

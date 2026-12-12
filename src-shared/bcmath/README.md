@@ -1,93 +1,52 @@
-# round-fix
+# bcmath
 
 TypeScript library that mirrors **PHP bcmath** for arbitrary-precision decimal math. All operands and results are **strings** (no floats). Behaviour is aligned with PHP: truncation by scale, negative zero normalized to zero.
 
+Used by both back end and front end. Use it for all money and quantity maths, never JS numbers.
+
 ## What’s included
 
-- **bcadd**, **bcsub**, **bcmul**, **bcdiv** — same names and semantics as PHP bcmath.
-- **bcround** — round half away from zero (PHP `RoundingMode::HalfAwayFromZero`, the only supported mode).
-- **Scale** = number of decimal places in the result (truncation, not rounding). Optional; default is `0`.
+- **bcadd**, **bcsub**, **bcmul**, **bcdiv** — same names and semantics as PHP bcmath. `bcdiv` throws on division by zero.
+- **bccomp** — returns `-1`, `0` or `1` after truncating both operands to scale.
+- **bcround** — PHP 8.4 `bcround`, with all 8 `RoundingMode`s (default `HalfAwayFromZero`).
+- **bcparse** / **bcformat** / `IntegerParts` — parse a decimal string into `{ sign, digits, decimalPlaces }` and format it back at a scale.
+- **Scale** = number of decimal places in the result (truncation, not rounding). Optional; default is `0`. A negative scale throws.
 - **String in, string out** for every argument and return value.
 
-## Requirements
+Inputs must match `-?\d+(\.\d+)?` (surrounding whitespace is trimmed, empty string is `0`). Unlike PHP, `+1`, `.5` and `5.` are rejected.
 
-- **Node.js** and **tsx** (for running TypeScript scripts).
-- **Jest** (for unit tests — configured at the frontend repo root inside `app/frontend`).
-- **PHP** with bcmath (for parity tests and random reference runs).
-
-## Project layout
+## Layout
 
 ```
-source/bcmath/
+src-shared/bcmath/
 ├── src/
-│   └── bcmath.ts       # TS implementation (bcadd, bcsub, bcmul, bcdiv, bcround)
+│   └── bcmath.ts           # implementation
 ├── test/
-│   ├── bcmath.test.json    # Hand-picked test cases (expected results)
-│   ├── bcmath.test.ts      # Jest unit tests against JSON
-│   ├── run-ts.ts           # Run JSON cases through TS → JSON output
-│   ├── run-php.php         # Run JSON cases through PHP → JSON output
-│   ├── compare.ts          # Compare TS vs PHP on JSON cases
-│   ├── random-run.ts       # 1M random cases: PHP vs TS parity test
-│   └── run-random-php.php  # PHP stdin JSONL → one result per line
-├── docs/
-│   └── random-reference-runs.md   # 5 reference runs with samples
+│   ├── bcmath.test.json    # hand-picked cases with expected results (checked against PHP)
+│   └── bcmath.test.ts      # Jest-style tests over the JSON cases
 └── README.md
 ```
 
-## Scripts
+## Tests
 
-Run from the **frontend repo root** (`app/frontend`):
+`bcmath.test.ts` was ported from the app and still uses `@jest/globals`. There is no test runner in this repo yet (see the todo in [`master memory`](../../app-dev/docs/memory/master.md)).
 
-| Command | Description |
-|---------|-------------|
-| `npx jest --testPathPatterns bcmath` | Run unit tests (JSON cases + division-by-zero). |
-
-Run from `source/bcmath/`:
-
-| Command | Description |
-|---------|-------------|
-| `npx tsx test/run-ts.ts` | Run JSON cases through TS, print results as JSON. |
-| `php test/run-php.php` | Run JSON cases through PHP, print results as JSON. |
-| `npx tsx test/compare.ts` | Run same JSON cases in TS and PHP; exit 0 only if identical. |
-| `npx tsx test/random-run.ts` | Random parity test: 1M cases (PHP vs TS), report pass/fail + samples. |
-
-## Random test options
-
-- **RANDOM_N** — number of random cases (default: `1000000`).  
-  Example: `RANDOM_N=50000 npx tsx test/random-run.ts`
-- **RANDOM_SEED** — seed for reproducible runs (default: `42`).  
-  Example: `RANDOM_SEED=7 npx tsx test/random-run.ts`
+The PHP parity tooling from the app (TS vs PHP compare, 1M random-case runs and their reference results) was not ported. All JSON cases were produced by PHP, so they remain the reference.
 
 ## Usage example
 
 ```ts
-import { bcadd, bcsub, bcmul, bcdiv, bcround } from "./src/bcmath";
+import { bcadd, bcsub, bcmul, bcdiv, bcround, bccomp } from "./src/bcmath.ts";
 
 bcadd("1.5", "2.25", 2);   // "3.75"
-bcsub("10", "3", null);     // "7"
+bcsub("10", "3");          // "7"
 bcmul("0.1", "0.2", 2);    // "0.02"
 bcdiv("22", "7", 3);       // "3.142"
+bccomp("1.001", "1", 2);   // 0
 bcround("2.5", 0);         // "3"
 bcround("3.456", 2);       // "3.46"
 ```
 
-## Testing strategy
+## Design note: no parts-in API
 
-1. **JSON test suite** — Fixed cases in `test/bcmath.test.json`; run with `npx jest --testPathPatterns bcmath` and cross-check with `npx tsx test/compare.ts` (TS vs PHP).
-2. **Random parity test** — Large number of random cases; PHP is source of truth, TS must match. See **Reference runs** in `docs/random-reference-runs.md` for 5 documented runs with sampled output.
-
-## Reference runs
-
-Five 1M-run reference executions (with sampled results) are recorded in:
-
-- **docs/random-reference-runs.md**
-
-Use them to verify behaviour after changes or to compare runs on another machine.
-
-## Shelved ideas
-
-### Pre-parsed `IntegerParts` API
-
-Internally each function parses its string operands into `{ sign, digits, decimalPlaces }` via `toIntegerParts`. A "parts API" would export that type and let callers pass pre-parsed values, skipping the string→parts conversion on every call. The real saving is avoiding redundant parsing when the same operand is used in multiple operations.
-
-**Why it was shelved:** PHP bcmath has no equivalent concept — every PHP call takes strings and truncates to scale. If the TS side kept extra precision between operations (by staying in parts space), intermediate results could diverge from what PHP produces, breaking the parity guarantee that the whole test suite depends on. Truncating to scale between operations to stay in sync would negate the benefit, since you'd be formatting back to a fixed-decimal representation anyway. The only gain left would be skipping `string → BigInt` parsing, which is not worth the added API surface.
+The arithmetic functions take strings only, not pre-parsed `IntegerParts`. PHP bcmath truncates to scale on every call, so keeping extra precision between operations in parts space would drift from PHP results. Truncating between operations to stay in sync would remove the benefit, leaving only the saved string parse, which is not worth the extra API.

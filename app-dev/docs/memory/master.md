@@ -3,6 +3,7 @@
 - 2026-12-12 13:43 - Project started over (first scaffold dropped). Copied bcmath from the app into [`bcmath`](../../../src-shared/bcmath/src/bcmath.ts), unchanged; its tests are still Jest, no runner here yet
 - 2026-12-12 13:45 - Memory concept brought over from the app: [`AGENTS.md`](../../../AGENTS.md), this file, [`ride-along`](./ride-along.md), [`docs index`](../_docs.md)
 - 2026-12-12 16:27 - Server-side pages: Hono JSX + Tailwind v4 CLI, [`pages`](../../../src-app/go/controller/pages.tsx) with Home and Portfolio (sample holdings, values via bcmath, truncated to 2 places). Tailwind watch needs `--watch=always` (plain `--watch` quits when stdin closes, e.g. run in background)
+- 2026-12-12 16:50 - Review of first two commits: bcmath README rewritten for this repo, bcdiv/bccomp now reject negative scale like the rest
 - 2026-12-12 17:00 - Playground: src-playground/ pages at /playground (dev only, own CSS), quick open list like app's
 
 ## Files
@@ -12,6 +13,7 @@
 - [`pages`](../../../src-app/go/controller/pages.tsx)
 - [`Layout`](../../../src-app/go/view/Layout.tsx)
 - [`start`](../../../src-app/start.ts)
+- [`bcmath README`](../../../src-shared/bcmath/README.md)
 - [`playground routes`](../../../src-playground/routes.tsx)
 - [`playground doc`](../playground.md)
 

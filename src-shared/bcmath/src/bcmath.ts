@@ -198,6 +198,8 @@ export function bccomp(
   num2: string,
   scale: number = 0
 ): number {
+  // trail: 2026-12-12 - reject negative scale like the other functions (and PHP)
+  if (scale < 0) throw new Error("Scale must be >= 0");
   const a = toIntegerParts(num1);
   const b = toIntegerParts(num2);
   const maxDec = Math.max(a.decimalPlaces, b.decimalPlaces, scale);
@@ -223,6 +225,8 @@ export function bcdiv(
   num2: string,
   scale: number = 0
 ): string {
+  // trail: 2026-12-12 - reject negative scale; it used to return "0" silently
+  if (scale < 0) throw new Error("Scale must be >= 0");
   const a = toIntegerParts(num1);
   const b = toIntegerParts(num2);
   if (b.digits === "0") throw new Error("Division by zero");

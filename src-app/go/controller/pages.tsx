@@ -22,6 +22,7 @@ pages.get('/', (c) =>
 );
 
 pages.get('/portfolio', (c) => {
+  // Values truncate to 2 places (bcmath scale), not round. Fine for placeholder data.
   const rows = holdings.map((h) => ({ ...h, value: bcmul(h.units, h.price, 2) }));
   const total = rows.reduce((sum, r) => bcadd(sum, r.value, 2), '0');
   return c.html(
