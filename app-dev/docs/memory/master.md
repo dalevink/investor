@@ -11,6 +11,7 @@
 - 2026-12-13 10:58 - Logo options playground ([`logo-options`](../../../src-playground/pages/logo-options.tsx)), 8 SVGs in `src-playground/logos/`; Burst (7) chosen for now
 - 2026-12-13 11:19 - Home is a full-width demo-scene hero ([`HeroBanner`](../../../src-app/go/view/HeroBanner.tsx), canvas particle wave) with Burst logo + nav; night logo (`mode="night"`), favicon follows dark mode; playground link removed
 - 2026-12-13 11:25 - Tests: Vitest, `pnpm test`; bcmath suite runs (1413 cases pass)
+- 2026-12-13 21:25 - FIF methods doc: [`fif-methods`](../fif-methods.md), FDR and CV formulas, quick sale, examples, open questions
 
 ## Files
 
@@ -24,6 +25,7 @@
 - [`playground doc`](../playground.md)
 - [`appEnv`](../../../src-app/appEnv.ts)
 - [`environments doc`](../environments.md)
+- [`fif-methods doc`](../fif-methods.md)
 
 ## Todos
 

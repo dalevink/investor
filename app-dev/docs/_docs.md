@@ -6,6 +6,10 @@ Docs live at the root of `app-dev/docs`. Use subdirectories only when a grouping
 
 - [`memory index`](./memory/_memory-index.md) - one file per feature branch, plus `master` and `ride-along`
 
+## Domain docs
+
+- [`FIF methods`](./fif-methods.md) - NZ FIF income: Fair Dividend Rate and Comparative Value, with examples
+
 ## Code docs
 
 - [`bcmath README`](../../src-shared/bcmath/README.md) - decimal maths library shared by back end and front end
